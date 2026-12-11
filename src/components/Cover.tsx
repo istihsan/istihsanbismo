@@ -5,6 +5,7 @@ import { pathFor, sheetHeadingId } from "../routes.ts";
 import { Arrow } from "./Arrow.tsx";
 import { CoverWindow } from "./CoverWindow.tsx";
 import { DossierIndex } from "./DossierIndex.tsx";
+import { EntryChoice, type EntryChoiceState } from "./EntryChoice.tsx";
 import { NameRedaction } from "./NameRedaction.tsx";
 import { Paperclip } from "./Paperclip.tsx";
 import { ReSetText } from "./ReSetText.tsx";
@@ -17,6 +18,7 @@ type CoverProps = {
   redactKey: number;
   showReplay: boolean;
   opened: boolean;
+  entryChoice: EntryChoiceState;
   onReplay: () => void;
   onRedactDone: () => void;
 };
@@ -29,6 +31,7 @@ export function Cover({
   redactKey,
   showReplay,
   opened,
+  entryChoice,
   onReplay,
   onRedactDone,
 }: CoverProps) {
@@ -84,10 +87,14 @@ export function Cover({
           </figure>
         </div>
         <ReSetText as="p" text={copy.cover.statement} className="cover__statement" />
-        <Link to={pathFor(language, "work")} className="cover__open">
-          <ReSetText text={copy.cover.openFile} />
-          <Arrow />
-        </Link>
+        {entryChoice === "off" ? (
+          <Link to={pathFor(language, "work")} className="cover__open">
+            <ReSetText text={copy.cover.openFile} />
+            <Arrow />
+          </Link>
+        ) : (
+          <EntryChoice copy={copy} language={language} held={entryChoice === "held"} />
+        )}
         {showReplay ? (
           <button type="button" className="cover__replay" onClick={onReplay}>
             {copy.cover.replayOpening}

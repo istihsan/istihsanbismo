@@ -1,3 +1,4 @@
+import { enBriefing } from "./en-briefing.ts";
 import { enNotes } from "./en-notes.ts";
 import { enVita } from "./en-vita.ts";
 import { enWork } from "./en-work.ts";
@@ -86,6 +87,7 @@ export const en: PageCopy = {
     skipIntro: "Skip intro",
     replayOpening: "Replay opening",
   },
+  briefing: enBriefing,
   folio: {
     caseTitle: "Transjakarta App Dashboard",
     facts: [

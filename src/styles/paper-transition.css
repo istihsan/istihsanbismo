@@ -1,0 +1,86 @@
+/* Crossing between the folder and the standalone briefing paper (PaperLink).
+   Names exist only while a crossing runs, so sheet turns inside the folder
+   never become view transitions. The paper slides out of the file onto the
+   desk, and slides back down into it on the way to the full dossier. */
+
+:root[data-paper-transition] .folder {
+  view-transition-name: dossier-folder;
+}
+
+:root[data-paper-transition] .briefing-paper {
+  view-transition-name: briefing-paper;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+:root[data-paper-transition="paper"]::view-transition-old(dossier-folder) {
+  animation: paper-folder-recede 260ms var(--ease-out) both;
+}
+
+:root[data-paper-transition="paper"]::view-transition-new(briefing-paper) {
+  animation: paper-sheet-rise 460ms var(--ease-out) 80ms both;
+}
+
+:root[data-paper-transition="folder"]::view-transition-old(briefing-paper) {
+  animation: paper-sheet-file 260ms var(--ease-out) both;
+}
+
+:root[data-paper-transition="folder"]::view-transition-new(dossier-folder) {
+  animation: paper-folder-return 420ms var(--ease-out) 80ms both;
+}
+
+@keyframes paper-folder-recede {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes paper-folder-return {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes paper-sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes paper-sheet-file {
+  to {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes paper-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes paper-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion keeps the crossfade and drops the movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-paper-transition]::view-transition-old(dossier-folder),
+  :root[data-paper-transition]::view-transition-old(briefing-paper) {
+    animation: paper-fade-out 180ms ease both;
+  }
+
+  :root[data-paper-transition]::view-transition-new(dossier-folder),
+  :root[data-paper-transition]::view-transition-new(briefing-paper) {
+    animation: paper-fade-in 180ms ease both;
+  }
+}

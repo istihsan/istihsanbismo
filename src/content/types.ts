@@ -35,6 +35,74 @@ export type SkillGroup = {
   items: string;
 };
 
+export type BriefingGroup = {
+  heading: string;
+  note?: string;
+  items: string[];
+};
+
+export type EntryOption = {
+  title: string;
+  time?: string;
+  body: string;
+  action: string;
+};
+
+export type Briefing = {
+  title: string;
+  classification: string;
+  subtitle: string;
+  entry: {
+    heading: string;
+    intro: string;
+    briefing: EntryOption;
+    dossier: EntryOption;
+  };
+  identity: {
+    heading: string;
+    employer: string;
+    summary: string;
+  };
+  snapshot: {
+    heading: string;
+    roleLabel: string;
+    educationLabel: string;
+    focusLabel: string;
+    focus: string;
+    ecosystemLabel: string;
+    ecosystem: string;
+  };
+  achievement: {
+    heading: string;
+    lead: string;
+    responsibilities: BriefingGroup;
+    capabilities: BriefingGroup;
+    context: BriefingGroup;
+  };
+  projects: {
+    heading: string;
+    roleLabel: string;
+    stackLabel: string;
+    transjakarta: { description: string; role: string };
+    mern: { description: string };
+  };
+  strengths: {
+    heading: string;
+    groups: BriefingGroup[];
+  };
+  contact: {
+    heading: string;
+    body: string;
+    emailAction: string;
+    sheetLink: string;
+  };
+  closing: {
+    heading: string;
+    body: string;
+    action: string;
+  };
+};
+
 export type PageCopy = {
   documentTitle: string;
   name: string;
@@ -64,6 +132,7 @@ export type PageCopy = {
     skipIntro: string;
     replayOpening: string;
   };
+  briefing: Briefing;
   folio: {
     caseTitle: string;
     facts: Fact[];

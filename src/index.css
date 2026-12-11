@@ -9,6 +9,10 @@
 @import "./styles/diagram.css";
 @import "./styles/notes.css";
 @import "./styles/work.css";
+@import "./styles/briefing-sections.css";
+@import "./styles/briefing.css";
+@import "./styles/entry.css";
+@import "./styles/paper-transition.css";
 @import "./styles/pocket.css";
 @import "./styles/opening.css";
 @import "./styles/life.css";
