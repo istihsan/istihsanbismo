@@ -4,8 +4,10 @@ import { id } from "./id.ts";
 import type { PageCopy } from "./types.ts";
 
 export type {
+  BriefingGroup,
   Decision,
   Entry,
+  EntryOption,
   Fact,
   Layer,
   PageCopy,

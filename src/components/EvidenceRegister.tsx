@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { PageCopy } from "../content/index.ts";
 import type { Language } from "../language.ts";
-import { pathFor } from "../routes.ts";
+import { f1Path, pathFor } from "../routes.ts";
 import { Arrow } from "./Arrow.tsx";
 import { CaseStrip } from "./CaseStrip.tsx";
 import { ReSetText } from "./ReSetText.tsx";
@@ -12,7 +12,7 @@ type EvidenceRegisterProps = {
   language: Language;
 };
 
-type Variant = "flagship" | "archive" | "sealed";
+type Variant = "flagship" | "archive" | "sealed" | "lab";
 
 type Row = {
   no: string;
@@ -57,6 +57,15 @@ export function EvidenceRegister({ copy, language }: EvidenceRegisterProps) {
       status: work.tycoon.stamp,
       variant: "sealed",
       visual: <SealedPreview stamp={work.tycoon.stamp} />,
+    },
+    {
+      no: "04",
+      to: f1Path(language),
+      title: work.f1RaceControl.title,
+      detail: work.f1RaceControl.description,
+      status: work.f1RaceControl.status,
+      stack: work.f1RaceControl.stack,
+      variant: "lab",
     },
   ];
 
