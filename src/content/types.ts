@@ -25,9 +25,82 @@ export type WorkCardCopy = {
   note: string;
 };
 
+export type RecordSection = {
+  heading: string;
+  body: string;
+};
+
 export type SkillGroup = {
   label: string;
   items: string;
+};
+
+export type BriefingGroup = {
+  heading: string;
+  note?: string;
+  items: string[];
+};
+
+export type EntryOption = {
+  title: string;
+  time?: string;
+  body: string;
+  action: string;
+};
+
+export type Briefing = {
+  title: string;
+  classification: string;
+  subtitle: string;
+  entry: {
+    heading: string;
+    intro: string;
+    briefing: EntryOption;
+    dossier: EntryOption;
+  };
+  identity: {
+    heading: string;
+    employer: string;
+    summary: string;
+  };
+  snapshot: {
+    heading: string;
+    roleLabel: string;
+    educationLabel: string;
+    focusLabel: string;
+    focus: string;
+    ecosystemLabel: string;
+    ecosystem: string;
+  };
+  achievement: {
+    heading: string;
+    lead: string;
+    responsibilities: BriefingGroup;
+    capabilities: BriefingGroup;
+    context: BriefingGroup;
+  };
+  projects: {
+    heading: string;
+    roleLabel: string;
+    stackLabel: string;
+    transjakarta: { description: string; role: string };
+    mern: { description: string };
+  };
+  strengths: {
+    heading: string;
+    groups: BriefingGroup[];
+  };
+  contact: {
+    heading: string;
+    body: string;
+    emailAction: string;
+    sheetLink: string;
+  };
+  closing: {
+    heading: string;
+    body: string;
+    action: string;
+  };
 };
 
 export type PageCopy = {
@@ -36,6 +109,7 @@ export type PageCopy = {
   title: string;
   dossier: {
     label: string;
+    fileId: string;
     spineLabel: string;
     navLabel: string;
     pagerLabel: string;
@@ -49,7 +123,16 @@ export type PageCopy = {
     statement: string;
     indexLabel: string;
     windowCaption: string;
+    openFile: string;
+    portraitLabel: string;
+    accessMark: string;
+    personnelDossier: string;
+    fileReference: string;
+    classification: string;
+    skipIntro: string;
+    replayOpening: string;
   };
+  briefing: Briefing;
   folio: {
     caseTitle: string;
     facts: Fact[];
@@ -58,6 +141,8 @@ export type PageCopy = {
     contributionHeading: string;
     contribution: string;
     scope: string;
+    footprintHeading: string;
+    footprint: Fact[];
     domainsHeading: string;
     roleViews: DiagramDomain;
     challengesHeading: string;
@@ -103,6 +188,8 @@ export type PageCopy = {
     states: Entry[];
   };
   work: {
+    exhibit: string;
+    open: string;
     transjakarta: WorkCardCopy;
     mern: WorkCardCopy;
     tycoon: {
@@ -110,6 +197,7 @@ export type PageCopy = {
       description: string;
       stamp: string;
     };
+    f1RaceControl: { title: string; description: string; status: string; stack: string };
   };
   mern: {
     title: string;
@@ -119,11 +207,13 @@ export type PageCopy = {
     stack: string;
     statusLabel: string;
     status: string;
+    sections: RecordSection[];
   };
   tycoon: {
     title: string;
     description: string;
     stamp: string;
+    sections: RecordSection[];
   };
   experience: {
     title: string;

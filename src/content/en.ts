@@ -1,3 +1,4 @@
+import { enBriefing } from "./en-briefing.ts";
 import { enNotes } from "./en-notes.ts";
 import { enVita } from "./en-vita.ts";
 import { enWork } from "./en-work.ts";
@@ -8,7 +9,8 @@ export const en: PageCopy = {
   name: "Istihsan Bismoputro",
   title: "Frontend Engineer",
   dossier: {
-    label: "Professional dossier",
+    label: "Personnel file",
+    fileId: "IB–01",
     spineLabel: "Dossier",
     navLabel: "Dossier sheets",
     pagerLabel: "Sheet navigation",
@@ -20,7 +22,7 @@ export const en: PageCopy = {
   segments: {
     cover: { label: "Cover", short: "Cover", summary: "Name, role, contents" },
     work: {
-      label: "Selected work",
+      label: "Case index",
       short: "Work",
       summary: "Transjakarta App Dashboard",
     },
@@ -30,9 +32,9 @@ export const en: PageCopy = {
       summary: "Enterprise operations dashboard",
     },
     "mern-website": {
-      label: "Archived MERN website",
-      short: "MERN",
-      summary: "Full-stack, archived",
+      label: "Online Printing Service & Dashboard",
+      short: "Printing",
+      summary: "Archived full-stack record",
     },
     "tycoon-game": {
       label: "Web-Based Tycoon Game",
@@ -40,27 +42,27 @@ export const en: PageCopy = {
       summary: "Coming soon",
     },
     engineering: {
-      label: "Engineering notes",
+      label: "Annotated notes",
       short: "Engineering",
       summary: "How I structure data-heavy frontends",
     },
     experience: {
-      label: "Experience",
+      label: "Assignment record",
       short: "Experience",
       summary: "PT Transportasi Jakarta",
     },
     education: {
-      label: "Education",
+      label: "Academic record",
       short: "Education",
       summary: "Brawijaya University, S.Kom",
     },
     skills: {
-      label: "Technical index",
+      label: "Capability index",
       short: "Skills",
       summary: "TypeScript, React, TanStack Query",
     },
     contact: {
-      label: "Closing pocket",
+      label: "Correspondence",
       short: "Contact",
       summary: "Email and LinkedIn",
     },
@@ -72,11 +74,20 @@ export const en: PageCopy = {
   },
   cover: {
     statement:
-      "I build the frontend of data-heavy operational interfaces: modular React and TypeScript, role-based views, and tables staff can act on.",
-    indexLabel: "Contents",
+      "This file documents the frontend of data-heavy operational interfaces: modular React and TypeScript, role-based views, and tables staff can act on.",
+    indexLabel: "File index",
     windowCaption:
       "Featured: Transjakarta App Dashboard. An illustrative sketch of where it sits, not the actual interface.",
+    openFile: "Open the file",
+    portraitLabel: "Portrait",
+    accessMark: "Restricted",
+    personnelDossier: "PERSONNEL DOSSIER",
+    fileReference: "FILE REFERENCE",
+    classification: "CLASSIFICATION",
+    skipIntro: "Skip intro",
+    replayOpening: "Replay opening",
   },
+  briefing: enBriefing,
   folio: {
     caseTitle: "Transjakarta App Dashboard",
     facts: [
@@ -84,14 +95,29 @@ export const en: PageCopy = {
       { label: "My role", value: "Sole frontend developer" },
       { label: "Stack", value: "React, TypeScript, TanStack Query" },
     ],
-    contextHeading: "Context",
+    contextHeading: "Assignment briefing",
     context:
-      "The staff dashboard turns passenger activity into work someone can act on. It sits between the passenger app and field operations and does not replace either one. Laporan (reports) is one domain inside it, with tickets, engagement, and loyalty.",
+      "An operational platform supporting teams behind Jakarta's public transportation services. My assignment was the frontend of the staff dashboard: interfaces that turn operational data into workflows staff can act on. The dashboard sits between the passenger app and field operations and does not replace either one.",
     contributionHeading: "My contribution",
     contribution:
-      "I was the sole developer responsible for the Transjakarta App Dashboard frontend.",
+      "I was the sole frontend developer responsible for the Transjakarta App Dashboard.",
     scope:
       "I built the staff-facing interfaces across its domains, from data tables to the workflow screens built on them. My scope was the frontend; the wider product, backend, and design are not claimed here.",
+    footprintHeading: "Operational footprint",
+    footprint: [
+      { label: "Laporan", value: "Reports. One domain of the staff dashboard." },
+      { label: "Tickets", value: "One domain of the staff dashboard." },
+      { label: "Engagement", value: "One domain of the staff dashboard." },
+      { label: "Loyalty", value: "One domain of the staff dashboard." },
+      {
+        label: "Placement",
+        value: "Between the passenger app and field operations. Neither is replaced.",
+      },
+      {
+        label: "Access",
+        value: "Role-based views, a frontend concern across all four domains.",
+      },
+    ],
     domainsHeading: "Selected domains",
     roleViews: {
       name: "Role-based views",
@@ -164,10 +190,10 @@ export const en: PageCopy = {
   ...enWork,
   ...enVita,
   contact: {
-    heading: "Get in touch",
+    heading: "Correspondence",
     closing:
       "Questions about this file, or the work behind it, are welcome by email or LinkedIn.",
-    summaryLabel: "This dossier in brief",
+    summaryLabel: "File summary",
     summary: [
       { label: "Role", value: "Frontend Engineer" },
       { label: "Focus", value: "Data-heavy admin interfaces" },
