@@ -112,6 +112,13 @@ export function pathFor(language: Language, routeId: Exclude<RouteId, "missing">
   return `/${language}${ROUTE_PATH[routeId]}`;
 }
 
+/** The recruiter briefing stands outside the dossier: no RouteId, no sheet. */
+export const BRIEFING_SEGMENT = "briefing";
+
+export function briefingPath(language: Language): string {
+  return `/${language}/${BRIEFING_SEGMENT}`;
+}
+
 export function swapLanguage(pathname: string, next: Language): string {
   const trimmed = stripTrailingSlash(pathname);
   const parts = trimmed.split("/").filter(Boolean);

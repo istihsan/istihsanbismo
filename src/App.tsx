@@ -23,18 +23,19 @@ import { Skills } from "./pages/Skills.tsx";
 import { TycoonSheet } from "./pages/TycoonSheet.tsx";
 import { WorkIndex } from "./pages/WorkIndex.tsx";
 import { useQuietMotion } from "./motion/quiet.ts";
-import { consumeOpening, openingShouldPlay } from "./openingSeen.ts";
+import type { EntryChoiceState } from "./components/EntryChoice.tsx";
+import { consumeEntryChoice, consumeOpening, entryChoiceIsPending, markViewShown, openingShouldPlay, viewShownThisLoad } from "./openingSeen.ts";
 import { ReSetContext } from "./reSet.ts";
 import { parseLocation, sheetHeadingId, swapLanguage, type RouteId } from "./routes.ts";
 import { syncSheetTurn } from "./sheetTurn.ts";
 import { useSheetTurn } from "./useSheetTurn.ts";
-
 type CoverIntro = {
   redact: boolean;
   scratch: boolean;
   redactKey: number;
   showReplay: boolean;
   opened: boolean;
+  entryChoice: EntryChoiceState;
   onReplay: () => void;
   onRedactDone: () => void;
 };
@@ -56,6 +57,7 @@ function sheetBody(
           redactKey={intro.redactKey}
           showReplay={intro.showReplay}
           opened={intro.opened}
+          entryChoice={intro.entryChoice}
           onReplay={intro.onReplay}
           onRedactDone={intro.onRedactDone}
         />
@@ -98,7 +100,7 @@ export function DossierApp() {
   const { exiting, direction, turned } = useSheetTurn(routeId, Boolean(redirectTo));
   const turning = exiting !== null;
   const languageRef = useRef(language);
-  const shownRoute = useRef(routeId);
+  const shownRoute = useRef<RouteId | null>(viewShownThisLoad() ? null : routeId);
 
   useLayoutEffect(() => {
     writeStoredLanguage(language);
@@ -114,6 +116,7 @@ export function DossierApp() {
   }, [exiting, direction]);
 
   useEffect(() => {
+    markViewShown();
     if (redirectTo || turning) return;
     if (shownRoute.current === routeId) return;
     shownRoute.current = routeId;
@@ -187,6 +190,7 @@ function DossierChrome({
   const [overlay, setOverlay] = useState(() => openingShouldPlay(routeId));
   const [redact, setRedact] = useState(() => openingShouldPlay(routeId));
   const [scratch, setScratch] = useState(false);
+  const [entryPending, setEntryPending] = useState(entryChoiceIsPending);
   const replayFocus = useRef(false);
   const languageSeen = useRef(language);
   const onCover = routeId === "cover";
@@ -198,10 +202,16 @@ function DossierChrome({
   useLayoutEffect(() => {
     if (routeId === "cover") return;
     consumeOpening();
+    consumeEntryChoice();
     setOverlay(false);
     setRedact(false);
     setScratch(false);
   }, [routeId]);
+
+  useLayoutEffect(() => {
+    if (exiting === "cover" || entryChoiceIsPending()) return;
+    setEntryPending(false);
+  }, [routeId, exiting]);
 
   useLayoutEffect(() => {
     if (languageSeen.current === language) return;
@@ -246,6 +256,7 @@ function DossierChrome({
     redactKey: replayCount,
     showReplay,
     opened: onCover && (!overlay || scratch),
+    entryChoice: !entryPending ? "off" : overlay && onCover ? "held" : "shown",
     onReplay: replayOpening,
     onRedactDone: () => setRedact(false),
   };
