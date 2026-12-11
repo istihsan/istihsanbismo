@@ -51,6 +51,7 @@
       animation-delay: 0.14s;
     }
 
+    .sheet--live .evidence__item:nth-child(n + 4),
     .sheet--live .vita__entries > li:nth-child(n + 4),
     .sheet--live .notes__section:nth-child(n + 5) > .subhead {
       animation-delay: 0.18s;
