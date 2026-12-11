@@ -23,6 +23,12 @@ export const idWork: Pick<PageCopy, "work" | "mern" | "tycoon"> = {
         "Game tycoon berbasis web yang berfokus pada membangun dan mengelola bisnis transportasi.",
       stamp: "Segera hadir",
     },
+    f1RaceControl: {
+      title: "F1 Race Control",
+      description: "Aplikasi interaktif untuk menjelajahi data sesi Formula 1 menggunakan OpenF1.",
+      status: "Dalam pengembangan",
+      stack: "React, TypeScript, OpenF1 API",
+    },
   },
   mern: {
     title: "Layanan Cetak Online & Dasbor",

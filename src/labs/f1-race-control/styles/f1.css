@@ -1,0 +1,222 @@
+/* F1 Race Control: a dark data workstation, scoped to .f1rc and loaded only with the lab.
+   No html/body/:root rules and no Tailwind layers; the dossier never sees these. */
+@import "./f1-controls.css";
+@import "./f1-panels.css";
+@import "./f1-workspace.css";
+
+/* Text on --f1-surface: text 15.6:1, muted 7.0:1, red 6.5:1, amber 10:1, focus 10:1. */
+.f1rc {
+  --f1-bg: #0b0c0e;
+  --f1-surface: #131518;
+  --f1-surface-2: #1a1d21;
+  --f1-hover: #171a1e;
+  --f1-raised: #22262b;
+  --f1-line: #262a30;
+  --f1-line-strong: #3a4048;
+  --f1-text: #e9ebee;
+  --f1-text-strong: #ffffff;
+  --f1-text-muted: #9aa1ab;
+  --f1-red: #ff6b5e;
+  --f1-amber: #f2b84b;
+  --f1-green: #5cc98f;
+  --f1-focus: #8cc8ff;
+  --f1-swatch-fallback: #5b626c;
+  --f1-radius: 2px;
+  --f1-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --f1-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Shared pieces (LanguageSwitch, the global focus ring) read the dossier names. */
+  --color-ink: var(--f1-text);
+  --color-ink-muted: var(--f1-text-muted);
+  --color-edge: var(--f1-line);
+  --color-oxblood: var(--f1-focus);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--f1-bg);
+  color: var(--f1-text);
+  color-scheme: dark;
+  caret-color: var(--f1-focus);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Tabular figures only where numbers stack in columns: the face's tabular set
+   also widens commas and periods, which breaks prose. */
+.f1rc-panel__status,
+.f1rc-season,
+.f1rc-event__date,
+.f1rc-session__time,
+.f1rc-table__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.f1rc ::selection {
+  background: var(--f1-focus);
+  color: var(--f1-bg);
+}
+
+/* Shell. */
+.f1rc-bar {
+  border-bottom: 1px solid var(--f1-line);
+  background: var(--f1-surface);
+}
+
+.f1rc-bar__inner,
+.f1rc-main,
+.f1rc-foot__inner {
+  width: 100%;
+  min-width: 0;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.f1rc-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.f1rc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.f1rc-brand__name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.f1rc-brand__tag {
+  padding-left: 0.625rem;
+  border-left: 1px solid var(--f1-line-strong);
+  color: var(--f1-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.f1rc-bar__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.f1rc-back,
+.f1rc-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color 140ms var(--f1-ease);
+}
+
+@media (hover: hover) {
+  .f1rc-back:hover,
+  .f1rc-crumb:hover {
+    color: var(--f1-text);
+  }
+}
+
+.f1rc-main {
+  flex: 1 0 auto;
+  padding-block: 1.25rem 2.5rem;
+}
+
+.f1rc-foot {
+  border-top: 1px solid var(--f1-line);
+}
+
+.f1rc-foot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem 1.25rem;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+.f1rc-foot a {
+  color: var(--f1-text);
+  text-decoration: underline;
+  text-decoration-color: var(--f1-line-strong);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 140ms var(--f1-ease);
+}
+
+@media (hover: hover) {
+  .f1rc-foot a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Page heading. */
+.f1rc-head {
+  margin-bottom: 1.25rem;
+}
+
+.f1rc-head__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.f1rc-title {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.f1rc-lede {
+  max-width: 70ch;
+  margin-top: 0.5rem;
+  color: var(--f1-text-muted);
+}
+
+@media (min-width: 640px) {
+  .f1rc-bar__tools {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .f1rc-bar__inner,
+  .f1rc-main,
+  .f1rc-foot__inner {
+    padding-inline: 1.5rem;
+  }
+
+  .f1rc-main {
+    padding-block: 1.75rem 3rem;
+  }
+
+  .f1rc-title {
+    font-size: 1.75rem;
+  }
+}

@@ -197,6 +197,7 @@ export type PageCopy = {
       description: string;
       stamp: string;
     };
+    f1RaceControl: { title: string; description: string; status: string; stack: string };
   };
   mern: {
     title: string;

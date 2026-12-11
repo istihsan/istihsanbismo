@@ -1,0 +1,117 @@
+/* Session workspace: facts strip, driver roster, modules note. Tokens come from .f1rc. */
+.f1rc-workspace {
+  display: grid;
+  gap: 1rem;
+}
+
+.f1rc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--f1-line);
+}
+
+.f1rc-fact {
+  min-width: 0;
+}
+
+.f1rc-fact dt {
+  color: var(--f1-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f1rc-fact dd {
+  margin-top: 0.125rem;
+  overflow-wrap: anywhere;
+}
+
+.f1rc-note {
+  max-width: 65ch;
+  padding: 0.875rem;
+  color: var(--f1-text-muted);
+}
+
+.f1rc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.f1rc-table th,
+.f1rc-table td {
+  padding: 0.5rem 0.625rem;
+  border-top: 1px solid var(--f1-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.f1rc-table tr > :first-child {
+  padding-left: 0.875rem;
+}
+
+.f1rc-table tr > :last-child {
+  padding-right: 0.875rem;
+}
+
+.f1rc-table thead th {
+  border-top: 0;
+  color: var(--f1-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 1% with nowrap: the column shrinks to its widest number or header. */
+.f1rc-table .f1rc-table__num {
+  width: 1%;
+  font-family: var(--f1-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.f1rc-driver__code {
+  display: block;
+  font-family: var(--f1-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.f1rc-driver__name {
+  display: block;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+.f1rc-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.f1rc-swatch {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1px;
+}
+
+@media (min-width: 640px) {
+  .f1rc-table th,
+  .f1rc-table td {
+    padding-inline: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .f1rc-workspace {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    align-items: start;
+  }
+}
