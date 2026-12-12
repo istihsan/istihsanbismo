@@ -196,8 +196,9 @@ function DossierChrome({
   const onCover = routeId === "cover";
 
   useEffect(() => {
-    document.title = copy.documentTitle;
-  }, [copy.documentTitle]);
+    document.title =
+      routeId === "missing" ? `${copy.missing.title} — ${copy.name}` : copy.documentTitle;
+  }, [copy.documentTitle, copy.missing.title, copy.name, routeId]);
 
   useLayoutEffect(() => {
     if (routeId === "cover") return;
