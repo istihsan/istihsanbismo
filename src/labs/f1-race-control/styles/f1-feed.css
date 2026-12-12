@@ -1,0 +1,113 @@
+/* Race-control feed: filters and the chronological message list. Tokens come from .f1rc. */
+.f1rc-filters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding: 0.625rem 0.875rem 0.75rem;
+  border-bottom: 1px solid var(--f1-line);
+}
+
+.f1rc-feed {
+  min-height: 16rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.f1rc-feed__list {
+  position: relative;
+}
+
+.f1rc-feed__list > li + li {
+  border-top: 1px solid var(--f1-line);
+}
+
+/* A time column and a 1px rail. Tone stays in the tag, not a thick edge. */
+.f1rc-entry {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 0.875rem;
+  padding: 0.4375rem 0.875rem;
+}
+
+.f1rc-entry__when {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 0.125rem;
+  font-family: var(--f1-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.f1rc-entry--latest .f1rc-entry__body {
+  border-left-color: var(--f1-signal, var(--f1-text));
+}
+
+.f1rc-entry__lap {
+  color: var(--f1-text-muted);
+}
+
+/* The newest message at replay time: a lifted surface, never a coloured edge. */
+.f1rc-entry--latest {
+  background: var(--f1-surface-2);
+  animation: f1rc-rise 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f1rc-entry__latest {
+  color: var(--f1-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A message's time jumps the replay there. */
+.f1rc-entry__seek {
+  justify-self: end;
+  min-height: 1.5rem;
+  color: var(--f1-text);
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-color: var(--f1-line-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color 140ms var(--f1-ease);
+}
+
+@media (hover: hover) {
+  .f1rc-entry__seek:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.f1rc-entry__body {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+  border-left: 1px solid var(--f1-line-strong);
+  padding-left: 0.75rem;
+}
+
+.f1rc-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+.f1rc-entry__meta:empty {
+  display: none;
+}
+
+.f1rc-entry__message {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}

@@ -9,6 +9,10 @@
 @import "./styles/diagram.css";
 @import "./styles/notes.css";
 @import "./styles/work.css";
+@import "./styles/briefing-sections.css";
+@import "./styles/briefing.css";
+@import "./styles/entry.css";
+@import "./styles/paper-transition.css";
 @import "./styles/pocket.css";
 @import "./styles/opening.css";
 @import "./styles/life.css";
@@ -165,6 +169,48 @@ html {
   width: 0;
   height: 0;
   background: transparent;
+}
+
+/* The bar is absent until that element scrolls, then it fades back out. */
+.scroll-fade {
+  position: fixed;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-fade__thumb {
+  position: absolute;
+  border-radius: 999px;
+  background: rgb(40 38 34 / 0.55);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.scroll-fade--on-dark .scroll-fade__thumb {
+  background: #b7b2a8;
+}
+
+.scroll-fade.is-scrolling .scroll-fade__thumb {
+  opacity: 1;
+}
+
+.scroll-fade__thumb--x {
+  bottom: 2px;
+  left: 0;
+  height: 4px;
+}
+
+.scroll-fade__thumb--y {
+  top: 0;
+  right: 2px;
+  width: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade__thumb {
+    transition: none;
+  }
 }
 
 @media print {

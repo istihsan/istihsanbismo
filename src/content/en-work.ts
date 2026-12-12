@@ -23,6 +23,12 @@ export const enWork: Pick<PageCopy, "work" | "mern" | "tycoon"> = {
         "A web-based tycoon game focused on building and managing a transport business.",
       stamp: "Coming soon",
     },
+    f1RaceControl: {
+      title: "F1 Race Control",
+      description: "An interactive Formula 1 session explorer powered by historical OpenF1 data.",
+      status: "In development",
+      stack: "React, TypeScript, OpenF1 API",
+    },
   },
   mern: {
     title: "Online Printing Service & Dashboard",

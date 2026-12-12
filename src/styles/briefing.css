@@ -1,0 +1,168 @@
+/* Recruiter briefing: one prepared sheet on the desk, outside the folder.
+   The window scrolls; the paper grows with its content. Section content
+   lives in briefing-sections.css, imported first. */
+
+@layer components {
+  .briefing-desk {
+    min-height: 100svh;
+    padding: 0.5rem 0.5rem 2rem;
+    overflow-x: clip;
+    background: var(--desk);
+  }
+
+  .briefing-desk__bar,
+  .briefing-paper {
+    width: 100%;
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .briefing-desk__bar {
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 0.375rem;
+  }
+
+  .briefing-paper {
+    display: block;
+    padding: 2rem 1.25rem 2.5rem;
+    border-radius: 2px;
+  }
+
+  .briefing {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: var(--space-block);
+    container-type: inline-size;
+  }
+
+  .briefing__docline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-edge);
+    color: var(--color-ink-muted);
+    font-size: var(--text-label);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .briefing__classification {
+    color: var(--color-oxblood);
+  }
+
+  .briefing__title {
+    margin-top: 1.75rem;
+    font-size: min(var(--text-title), 11cqi);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+
+  .briefing__subtitle {
+    max-width: 52ch;
+    margin-top: 0.75rem;
+    color: var(--color-ink-muted);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+
+  .briefing__section {
+    min-width: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-ink);
+  }
+
+  .briefing__heading {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .briefing__no {
+    color: var(--color-oxblood);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The conclusion of the sheet: a double rule, then the way into the file. */
+  .briefing-closing {
+    padding-top: 1.5rem;
+    border-top: 3px double var(--color-ink);
+  }
+
+  .briefing-closing__heading {
+    font-size: calc(var(--text-lead) * 1.25);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .briefing-closing__body {
+    margin-top: 0.625rem;
+    color: var(--color-ink-muted);
+  }
+
+  .briefing-closing__link {
+    margin-top: 1rem;
+    font-size: var(--text-lead);
+    text-decoration-color: var(--color-oxblood);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .briefing-closing__link .arrow,
+    .briefing-project__mark {
+      transition: transform var(--duration-dossier) var(--ease-out);
+    }
+
+    .briefing-closing__link:hover .arrow,
+    .briefing-project__link:hover .briefing-project__mark {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .briefing-desk {
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .briefing-paper {
+      padding: 3rem 3rem 3.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .briefing-desk {
+      padding-block: 2rem 4.5rem;
+    }
+
+    .briefing-paper {
+      padding: 4rem 4.5rem 4.5rem;
+    }
+  }
+
+  @media print {
+    .briefing-desk {
+      padding: 0;
+      background: none;
+    }
+
+    .briefing-desk__bar {
+      display: none;
+    }
+
+    .briefing-paper {
+      max-width: none;
+      padding: 0;
+      background-image: none;
+      box-shadow: none;
+    }
+  }
+}

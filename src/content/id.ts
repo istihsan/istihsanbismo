@@ -1,3 +1,4 @@
+import { idBriefing } from "./id-briefing.ts";
 import { idNotes } from "./id-notes.ts";
 import { idVita } from "./id-vita.ts";
 import { idWork } from "./id-work.ts";
@@ -86,6 +87,7 @@ export const id: PageCopy = {
     skipIntro: "Lewati pembuka",
     replayOpening: "Putar ulang pembuka",
   },
+  briefing: idBriefing,
   folio: {
     caseTitle: "Dashboard Aplikasi\u00A0Transjakarta",
     facts: [

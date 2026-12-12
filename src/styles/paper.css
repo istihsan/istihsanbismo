@@ -2,7 +2,8 @@
    Route shifts live on the sheet as --warm-* and --fiber-shift. */
 
 @layer components {
-  .sheet__face {
+  .sheet__face,
+  .briefing-paper {
     background-color: var(--paper);
     background-image:
       radial-gradient(
