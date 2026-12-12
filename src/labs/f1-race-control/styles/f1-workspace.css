@@ -1,0 +1,261 @@
+/* Session workspace: facts strip, panel grid, shared tables and scroll regions. Tokens come from .f1rc. */
+/* Phone stack: replay, map, tower, race control, weather, pits. The stack box dissolves so the tower can sit between the map and race control. */
+.f1rc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "replay" "map" "tower" "feed" "weather" "pits" "telemetry";
+  gap: 1rem;
+}
+
+/* Without a replay range there is no map to place. */
+.f1rc-workspace--no-map {
+  grid-template-areas: "replay" "tower" "feed" "weather" "pits" "telemetry";
+}
+
+.f1rc-area-replay {
+  position: relative;
+  z-index: 2;
+  grid-area: replay;
+}
+
+/* Below 1200px the stack does not generate a box, so map, race control and weather join the page grid. */
+/* From 1200px it is one column again: map, then race control, then weather, with a 1rem (16px) gap. */
+.f1rc-stack {
+  display: contents;
+}
+
+.f1rc-area-map {
+  grid-area: map;
+}
+
+/* The tower lays its table out by its own width, not the viewport's. */
+.f1rc-area-tower {
+  grid-area: tower;
+  container-type: inline-size;
+}
+
+.f1rc-area-feed {
+  grid-area: feed;
+}
+
+.f1rc-area-weather {
+  grid-area: weather;
+}
+
+.f1rc-area-pits {
+  grid-area: pits;
+}
+
+.f1rc-area-telemetry {
+  grid-area: telemetry;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
+.f1rc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.875rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--f1-line);
+}
+
+.f1rc-fact {
+  min-width: 0;
+}
+
+.f1rc-fact dt,
+.f1rc-reading dt {
+  color: var(--f1-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f1rc-fact dd {
+  margin-top: 0.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+
+.f1rc-note {
+  max-width: 65ch;
+  padding: 0.875rem;
+  color: var(--f1-text-muted);
+}
+
+.f1rc-panel__note {
+  max-width: 80ch;
+  padding: 0.625rem 0.875rem;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+.f1rc-notices {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--f1-line);
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+/* Wide tables and long lists scroll inside their panel, never the page. */
+/* Positioned so screen-reader-only text inside clips here, not on the page. */
+.f1rc-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.f1rc-scroll:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Separate borders, so sticky cells keep their rules while a table scrolls. */
+.f1rc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.f1rc-table th,
+.f1rc-table td {
+  padding: 0.5rem 0.625rem;
+  border-top: 1px solid var(--f1-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  transition: background-color 140ms var(--f1-ease);
+}
+
+@media (hover: hover) {
+  .f1rc-table tbody tr:hover > * {
+    background: var(--f1-hover);
+  }
+}
+
+.f1rc-table tr > :first-child {
+  padding-left: 0.875rem;
+}
+
+.f1rc-table tr > :last-child {
+  padding-right: 0.875rem;
+}
+
+.f1rc-table thead th {
+  border-top: 0;
+  color: var(--f1-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* 1% with nowrap: the column shrinks to its widest number or header. */
+.f1rc-table .f1rc-table__num {
+  width: 1%;
+  font-family: var(--f1-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.f1rc-driver__code {
+  display: block;
+  font-family: var(--f1-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.f1rc-swatch {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 1px;
+}
+
+.f1rc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.f1rc-chip__number {
+  color: var(--f1-text-muted);
+  font-family: var(--f1-mono);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .f1rc-table th,
+  .f1rc-table td {
+    padding-inline: 0.875rem;
+  }
+}
+
+/* Tablet: map and tower each take the full width. Race control and weather share the row under them. */
+@media (min-width: 768px) {
+  .f1rc-workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "replay replay"
+      "map map"
+      "tower tower"
+      "feed weather"
+      "pits pits"
+      "telemetry telemetry";
+    align-items: start;
+  }
+
+  .f1rc-workspace--no-map {
+    grid-template-areas:
+      "replay replay"
+      "tower tower"
+      "feed weather"
+      "pits pits"
+      "telemetry telemetry";
+  }
+}
+
+/* Desktop: the map's column is the wider one. The tower sits beside that whole column. */
+/* Race control and weather stay in the map column, one 1rem gap under the map. */
+/* 1.25 : 1 leaves the tower room for every timing column from 1200px. */
+@media (min-width: 1200px) {
+  .f1rc-stack {
+    display: grid;
+    grid-area: stack;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "map"
+      "feed"
+      "weather";
+    gap: 1rem;
+    align-content: start;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .f1rc-workspace {
+    grid-template-columns: minmax(0, 1.25fr) minmax(30rem, 1fr);
+    grid-template-areas:
+      "replay replay"
+      "stack tower"
+      "pits pits"
+      "telemetry telemetry";
+    align-items: start;
+  }
+
+  .f1rc-workspace--no-map {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "replay replay"
+      "tower tower"
+      "feed weather"
+      "pits pits"
+      "telemetry telemetry";
+  }
+}

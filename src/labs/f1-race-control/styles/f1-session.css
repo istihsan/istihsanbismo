@@ -1,0 +1,176 @@
+/* Session workstation only. The explorer keeps the lab tokens on .f1rc. */
+.f1rc:has(.f1rc-session) {
+  background: #08090b;
+}
+
+.f1rc-session {
+  --f1-bg: #08090b;
+  --f1-surface: #121418;
+  --f1-surface-2: #191c21;
+  --f1-hover: #21252b;
+  --f1-raised: #23272e;
+  --f1-line: #2c3138;
+  --f1-line-strong: #454c56;
+  --f1-text: #f3efe6;
+  --f1-text-strong: #faf7f2;
+  --f1-text-muted: #a39e94;
+  --f1-signal: #e25b2a;
+  --f1-focus: var(--f1-signal);
+  --color-ink: var(--f1-text);
+  --color-ink-muted: var(--f1-text-muted);
+  --color-edge: var(--f1-line);
+  --color-oxblood: var(--f1-signal);
+
+  min-width: 0;
+  color: var(--f1-text);
+  caret-color: var(--f1-signal);
+}
+
+.f1rc-session ::selection {
+  background: var(--f1-signal);
+  color: #1c0e09;
+}
+
+.f1rc-session .f1rc-crumb {
+  min-height: 2rem;
+  margin-bottom: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Masthead: the Grand Prix name is the display. Session type sits under it, not above. */
+.f1rc-mast {
+  margin-bottom: 1.5rem;
+}
+
+.f1rc-mast__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.f1rc-mast__lead {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.f1rc-session .f1rc-mast__name {
+  max-width: 18ch;
+  font-family: "Schibsted Grotesk", Arial, "Helvetica Neue", Helvetica, ui-sans-serif, system-ui,
+    sans-serif;
+  font-size: clamp(2.05rem, 1.15rem + 2.5vw, 3.35rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  color: var(--f1-text-strong);
+}
+
+.f1rc-mast__type {
+  margin-top: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.f1rc-mast__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.f1rc-session .f1rc-panel__id {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.f1rc-panel__index {
+  flex: none;
+  color: var(--f1-signal);
+  font-family: var(--f1-mono);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.f1rc-session .f1rc-caption,
+.f1rc-session .f1rc-panel__note {
+  max-width: 72ch;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+/* Elevations: replay, the log and the strip are open. The map is a dark well. */
+.f1rc-session .f1rc-panel--stage,
+.f1rc-session .f1rc-panel--log,
+.f1rc-session .f1rc-panel--strip,
+.f1rc-session .f1rc-panel--instrument {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.f1rc-session .f1rc-panel--stage .f1rc-panel__head,
+.f1rc-session .f1rc-panel--log .f1rc-panel__head,
+.f1rc-session .f1rc-panel--strip .f1rc-panel__head,
+.f1rc-session .f1rc-panel--instrument .f1rc-panel__head {
+  padding-inline: 0;
+  border-bottom-color: transparent;
+}
+
+.f1rc-session .f1rc-panel--tower .f1rc-panel__head,
+.f1rc-session .f1rc-panel--board .f1rc-panel__head {
+  padding: 0.75rem 1rem;
+  border-bottom-color: transparent;
+}
+
+.f1rc-session .f1rc-panel--stage .f1rc-panel__body {
+  background: #0c0d10;
+  border: 1px solid var(--f1-line);
+}
+
+.f1rc-session .f1rc-panel--stage .f1rc-panel__foot,
+.f1rc-session .f1rc-panel--log .f1rc-panel__foot,
+.f1rc-session .f1rc-panel--strip .f1rc-panel__foot,
+.f1rc-session .f1rc-panel--instrument .f1rc-panel__foot {
+  border-top-color: transparent;
+}
+
+.f1rc-session .f1rc-panel--tower {
+  border-color: var(--f1-line);
+  background: var(--f1-surface);
+}
+
+.f1rc-session .f1rc-panel--board {
+  border-color: var(--f1-line);
+  background: #101216;
+}
+
+.f1rc-session .f1rc-panel--tower .f1rc-panel__foot,
+.f1rc-session .f1rc-panel--board .f1rc-panel__foot {
+  border-top-color: var(--f1-line);
+}
+
+.f1rc-session .f1rc-segmented__option[aria-pressed="true"] {
+  border-color: var(--f1-signal);
+  background: #2c1814;
+  color: var(--f1-text-strong);
+}
+
+.f1rc-session .f1rc-tower tbody .f1rc-tower__pos {
+  color: var(--f1-text-strong);
+  font-weight: 650;
+}
+
+.f1rc-session .f1rc-scroll {
+  scrollbar-color: var(--f1-line-strong) transparent;
+}

@@ -1,0 +1,177 @@
+/* Timeline rail: lap, race-control and pit-stop marks, the loaded band and its key. Tokens come from .f1rc. */
+
+/*
+ * Marks above the slider. The inline padding matches half the native thumb, whose centre
+ * runs from one thumb-radius in at each end, so a mark sits over its slider position.
+ */
+.f1rc-rail {
+  display: grid;
+  gap: 0.25rem;
+  padding-inline: 0.5rem;
+}
+
+.f1rc-rail__lane,
+.f1rc-rail__loaded {
+  position: relative;
+  height: 0.5rem;
+}
+
+.f1rc-rail__lane--laps {
+  height: 1.25rem;
+}
+
+.f1rc-rail__lap {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 0.25rem;
+  margin-left: -0.5px;
+  background: var(--f1-text-muted);
+}
+
+.f1rc-rail__lap--minor,
+.f1rc-rail__lap--major {
+  height: 0.5rem;
+  background: var(--f1-text);
+}
+
+/* Narrow: lap 1 and every tenth lap are labelled; from 640px every fifth. */
+.f1rc-rail__lap-label {
+  position: absolute;
+  bottom: 0.625rem;
+  left: 0;
+  translate: -50% 0;
+  color: var(--f1-text-muted);
+  font-family: var(--f1-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+}
+
+.f1rc-rail__lap--minor .f1rc-rail__lap-label {
+  display: none;
+}
+
+/* Tones are the race-control tag colours. */
+.f1rc-rail__event {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: var(--f1-line-strong);
+}
+
+.f1rc-rail__event--green {
+  background: var(--f1-green);
+}
+
+.f1rc-rail__event--amber,
+.f1rc-rail__event--amber-solid {
+  background: var(--f1-amber);
+}
+
+.f1rc-rail__event--red,
+.f1rc-rail__event--red-solid {
+  background: var(--f1-red);
+}
+
+.f1rc-rail__event--blue {
+  background: var(--f1-flag-blue);
+}
+
+.f1rc-rail__event--strong {
+  background: var(--f1-text-strong);
+}
+
+/* The pit chart's stop mark, shrunk. */
+.f1rc-rail__pit,
+.f1rc-rail-key__swatch--pit {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--f1-pit-fill);
+  box-shadow: 0 0 0 1px var(--f1-pit-ink);
+}
+
+.f1rc-rail__pit {
+  position: absolute;
+  top: 0.0625rem;
+  margin-left: -0.1875rem;
+}
+
+.f1rc-rail__loaded {
+  height: 0.1875rem;
+  background: var(--f1-line);
+}
+
+.f1rc-rail__loaded > span,
+.f1rc-rail-key__swatch--loaded {
+  background: var(--f1-text-muted);
+}
+
+.f1rc-rail__loaded > span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.f1rc-rail-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding-top: 0.25rem;
+  color: var(--f1-text-muted);
+  font-size: 0.75rem;
+}
+
+.f1rc-rail-key__note {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.f1rc-rail-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.f1rc-rail-key__swatch {
+  flex: none;
+  width: 3px;
+  height: 0.75rem;
+  border-radius: 1px;
+}
+
+/* A tick, matching the lap marks. The word names it; the shape is not a colour sample. */
+.f1rc-rail-key__swatch--laps {
+  width: 1px;
+  height: 0.75rem;
+  background: var(--f1-text);
+  border-radius: 0;
+}
+
+/* A vertical bar, the same shape as a race-control mark. Flag tones stay on the rail. */
+.f1rc-rail-key__swatch--events {
+  background: var(--f1-text-strong);
+}
+
+.f1rc-rail-key__swatch--loaded {
+  width: 0.75rem;
+  height: 0.1875rem;
+}
+
+.f1rc-rail-key__swatch--pit {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+}
+
+@media (min-width: 640px) {
+  .f1rc-rail__lap--minor .f1rc-rail__lap-label {
+    display: block;
+  }
+}

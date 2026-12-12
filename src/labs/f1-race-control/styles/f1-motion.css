@@ -1,0 +1,564 @@
+/* Motion for F1 Race Control. Durations stay short and mechanical. */
+
+@keyframes f1rc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f1rc-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f1rc-menu-depth {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-6deg) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f1rc-menu-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f1rc-item {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes f1rc-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes f1rc-flatten {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes f1rc-turn {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  42% {
+    transform: rotateX(62deg) rotateY(160deg);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(360deg);
+  }
+}
+
+@keyframes f1rc-boot-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes f1rc-pos {
+  from {
+    opacity: 0.45;
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.f1rc-enter {
+  animation: f1rc-rise 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f1rc-settle-box {
+  min-width: 0;
+}
+
+.f1rc-season-swap {
+  display: grid;
+}
+
+.f1rc-season-swap > * {
+  grid-area: 1 / 1;
+}
+
+.f1rc-seasons--out {
+  pointer-events: none;
+  animation: f1rc-season-out 560ms cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+.f1rc-season--in {
+  animation: f1rc-season-in 640ms cubic-bezier(0.33, 0, 0.2, 1) both;
+  animation-delay: var(--f1-season-delay, 0ms);
+}
+
+@keyframes f1rc-season-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes f1rc-season-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.f1rc-settle {
+  animation: f1rc-settle 900ms cubic-bezier(0.42, 0, 0.18, 1) both;
+}
+
+@keyframes f1rc-settle {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.f1rc-session .f1rc-mast__name,
+.f1rc-session .f1rc-mast__type,
+.f1rc-session .f1rc-fact {
+  animation: f1rc-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.f1rc-session .f1rc-mast__type {
+  animation-delay: 50ms;
+}
+
+.f1rc-session .f1rc-fact:nth-child(1) {
+  animation-delay: 90ms;
+}
+
+.f1rc-session .f1rc-fact:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.f1rc-session .f1rc-fact:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.f1rc-session .f1rc-fact:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.f1rc-session .f1rc-fact:nth-child(5) {
+  animation-delay: 210ms;
+}
+
+.f1rc-workspace--awake .f1rc-area-map,
+.f1rc-workspace--awake .f1rc-area-tower,
+.f1rc-workspace--awake .f1rc-area-feed,
+.f1rc-workspace--awake .f1rc-area-weather,
+.f1rc-workspace--awake .f1rc-area-pits {
+  animation: f1rc-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.f1rc-workspace--awake .f1rc-area-tower {
+  animation-delay: 50ms;
+}
+
+.f1rc-workspace--awake .f1rc-area-feed {
+  animation-delay: 90ms;
+}
+
+.f1rc-workspace--awake .f1rc-area-weather {
+  animation-delay: 120ms;
+}
+
+.f1rc-workspace--awake .f1rc-area-pits {
+  animation-delay: 150ms;
+}
+
+html.f1rc-boot-lock,
+html.f1rc-boot-lock body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.f1rc-boot-lock body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+
+.f1rc-boot {
+  position: fixed;
+  overscroll-behavior: none;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem;
+  background-color: #08090b;
+  background-image:
+    linear-gradient(rgb(243 239 230 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 239 230 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--f1-text, #f3efe6);
+}
+
+.f1rc-boot.is-leaving {
+  animation: f1rc-boot-out 720ms ease forwards;
+  pointer-events: none;
+}
+
+.f1rc-boot__kicker,
+.f1rc-boot__session,
+.f1rc-boot__result {
+  margin: 0;
+  color: var(--f1-text-muted, #a39e94);
+  font-family: var(--f1-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f1rc-boot__title {
+  margin: 0.4rem 0 0.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.f1rc-boot__steps {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.f1rc-boot__steps li {
+  margin: 0;
+  padding: 0.28rem 0 0.28rem 0.8rem;
+  border-left: 2px solid var(--f1-line, #2c3138);
+  color: var(--f1-text-muted, #a39e94);
+  font-family: var(--f1-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+}
+
+.f1rc-boot__steps li[data-state="ready"] {
+  border-color: var(--f1-signal, #e25b2a);
+  color: var(--f1-text, #f3efe6);
+}
+
+.f1rc-boot__steps li[data-state="failed"] {
+  border-color: var(--f1-signal, #e25b2a);
+}
+
+.f1rc-boot__result {
+  margin-top: 1rem;
+}
+
+.f1rc-boot__actions {
+  display: flex;
+  gap: 1rem;
+  min-height: 2.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.f1rc-boot__enter {
+  animation: f1rc-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.f1rc-boot__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 16rem;
+  overflow: hidden;
+  perspective: 900px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.f1rc-boot__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.f1rc-boot__orbit {
+  transform-style: preserve-3d;
+}
+
+.f1rc-boot__map {
+  width: min(100%, 36rem);
+  height: auto;
+  transform: rotateX(54deg) rotateZ(-6deg);
+  transform-origin: center;
+  animation: f1rc-flatten 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.35));
+}
+
+.f1rc-boot.is-spinning .f1rc-boot__map {
+  transform: none;
+  animation: f1rc-turn 3.4s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+.f1rc-boot__trace {
+  fill: none;
+  stroke: var(--f1-signal, #e25b2a);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: f1rc-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.f1rc-menu__panel {
+  transform-origin: top center;
+  animation: f1rc-menu-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f1rc-menu--event .f1rc-menu__panel,
+.f1rc-menu__panel.f1rc-menu--event {
+  transform-origin: top left;
+  animation-name: f1rc-menu-depth;
+}
+
+.f1rc-menu--filter .f1rc-menu__panel,
+.f1rc-menu__panel.f1rc-menu--filter {
+  transform-origin: top right;
+  animation-name: f1rc-menu-pop;
+}
+
+.f1rc-menu--command .f1rc-menu__list > li,
+.f1rc-menu--filter .f1rc-menu__list > li,
+.f1rc-menu--event .f1rc-menu__list > li {
+  animation: f1rc-item 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.f1rc-menu--command .f1rc-menu__list > li:nth-child(2),
+.f1rc-menu--filter .f1rc-menu__list > li:nth-child(2),
+.f1rc-menu--event .f1rc-menu__list > li:nth-child(2) {
+  animation-delay: 16ms;
+}
+
+.f1rc-menu--command .f1rc-menu__list > li:nth-child(3),
+.f1rc-menu--filter .f1rc-menu__list > li:nth-child(3),
+.f1rc-menu--event .f1rc-menu__list > li:nth-child(3) {
+  animation-delay: 32ms;
+}
+
+.f1rc-menu--command .f1rc-menu__list > li:nth-child(n + 4),
+.f1rc-menu--filter .f1rc-menu__list > li:nth-child(n + 4),
+.f1rc-menu--event .f1rc-menu__list > li:nth-child(n + 4) {
+  animation-delay: 48ms;
+}
+
+.f1rc-filter__box {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.f1rc-pill {
+  position: relative;
+}
+
+.f1rc-pill__label {
+  position: relative;
+  z-index: 1;
+}
+
+.f1rc-pill__mark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: #343941;
+  box-shadow: inset 0 -2px 0 var(--f1-signal, #e25b2a);
+}
+
+.f1rc-pill[aria-checked="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.f1rc-segmented__option {
+  position: relative;
+}
+
+.f1rc-segmented__mark {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0;
+  left: 0.75rem;
+  height: 2px;
+  background: var(--f1-signal, #e25b2a);
+  pointer-events: none;
+}
+
+.f1rc-tower__pos.p1 {
+  color: #c4b48a;
+}
+
+.f1rc-tower__pos.p2 {
+  color: #c5c8cc;
+}
+
+.f1rc-tower__pos.p3 {
+  color: #b88862;
+}
+
+.f1rc-tower__delta {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--f1-text-muted);
+  font-size: 0.625rem;
+  font-weight: 560;
+}
+
+.f1rc-tower tbody tr.is-overtaking {
+  background: rgb(226 91 42 / 0.16);
+}
+
+.f1rc-tower tbody tr.is-overtaken {
+  background: rgb(243 239 230 / 0.06);
+}
+
+.f1rc-tower__pos-roll {
+  display: inline-block;
+  animation: f1rc-pos 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.f1rc-tower__stage {
+  position: relative;
+}
+
+.f1rc-exchange {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--f1-line);
+  background: #14171c;
+  pointer-events: none;
+}
+
+.f1rc-exchange__kicker {
+  color: var(--f1-signal, #e25b2a);
+  font-family: var(--f1-mono, ui-monospace, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f1rc-exchange__line {
+  color: var(--f1-text, #f3efe6);
+  font-size: 0.875rem;
+}
+
+.f1rc-exchange__place {
+  color: var(--f1-text-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 1200px) {
+  .f1rc-boot__stage {
+    perspective: 1600px;
+    overflow: visible;
+  }
+
+  .f1rc-boot__map {
+    width: min(52vw, 70vh);
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .f1rc-boot {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 1.25rem;
+    overflow: auto;
+  }
+
+  .f1rc-boot__map {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f1rc-enter,
+  .f1rc-settle,
+  .f1rc-seasons--out,
+  .f1rc-season--in,
+  .f1rc-session .f1rc-mast__name,
+  .f1rc-session .f1rc-mast__type,
+  .f1rc-session .f1rc-fact,
+  .f1rc-workspace--awake .f1rc-area-map,
+  .f1rc-workspace--awake .f1rc-area-tower,
+  .f1rc-workspace--awake .f1rc-area-feed,
+  .f1rc-workspace--awake .f1rc-area-weather,
+  .f1rc-workspace--awake .f1rc-area-pits,
+  .f1rc-menu__panel,
+  .f1rc-menu--command .f1rc-menu__list > li,
+  .f1rc-menu--filter .f1rc-menu__list > li,
+  .f1rc-menu--event .f1rc-menu__list > li,
+  .f1rc-boot__map,
+  .f1rc-boot.is-spinning .f1rc-boot__map,
+  .f1rc-boot__trace,
+  .f1rc-boot.is-leaving,
+  .f1rc-boot__enter,
+  .f1rc-tower__pos-roll,
+  .f1rc-entry--latest {
+    animation: none;
+  }
+
+  .f1rc-boot__enter {
+    opacity: 1;
+  }
+
+  .f1rc-seasons--out {
+    opacity: 0;
+  }
+
+  .f1rc-boot__trace {
+    stroke-dashoffset: 0;
+  }
+}

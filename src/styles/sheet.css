@@ -40,6 +40,14 @@
     pointer-events: none;
   }
 
+  /* Content motion stops when the sheet leaves. The leaf turn is outside this subtree. */
+  .sheet--exiting .sheet__body *,
+  .sheet--exiting .sheet__body *::before,
+  .sheet--exiting .sheet__body *::after,
+  .sheet--exiting .pager * {
+    animation-play-state: paused !important;
+  }
+
   .sheet-stack[data-turning] .sheet--active:not(.sheet--exiting) {
     pointer-events: none;
   }
@@ -67,8 +75,7 @@
     flex: 1;
     flex-direction: column;
     padding: var(--sheet-pad-y) var(--sheet-pad-x) 0;
-    background: var(--paper);
-    box-shadow: inset 0 0 160px rgb(120 96 70 / 0.12);
+    background-color: var(--paper);
     clip-path: var(--sheet-clip);
   }
 
@@ -76,14 +83,17 @@
   .sheet__face::before {
     content: "";
     position: absolute;
+    z-index: 0;
     top: 0;
     right: 0;
     width: var(--corner);
     height: var(--corner);
+    pointer-events: none;
     background: linear-gradient(
       to bottom left,
-      transparent 50%,
-      var(--paper-back) 50%,
+      transparent 49%,
+      rgb(90 70 52 / 0.2) 50%,
+      var(--paper-back) 56%,
       var(--paper-shade)
     );
   }
@@ -617,6 +627,37 @@
 
   .pager__link:hover .pager__title {
     color: var(--color-oxblood);
+  }
+
+  .pager__link--cue .pager__title {
+    color: var(--color-oxblood);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pager__link--cue .pager__title {
+      animation: dossier-next-cue var(--duration-pulse) ease-in-out infinite;
+    }
+  }
+
+  @keyframes dossier-next-cue {
+    0%,
+    42% {
+      opacity: 1;
+      filter: brightness(1);
+      text-shadow: 0 0 0 transparent;
+    }
+
+    70% {
+      opacity: 0.84;
+      filter: brightness(1.12);
+      text-shadow: 0 8px 16px rgb(125 42 34 / 0.3);
+    }
+
+    100% {
+      opacity: 1;
+      filter: brightness(1);
+      text-shadow: 0 0 0 transparent;
+    }
   }
 
   .pager__end {
