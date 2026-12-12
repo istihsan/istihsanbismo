@@ -1,3 +1,6 @@
+import { idReplay } from "./id-replay.ts";
+import { idTelemetry } from "./id-telemetry.ts";
+import { idWorkspace } from "./id-workspace.ts";
 import type { F1Copy } from "./types.ts";
 
 export const id: F1Copy = {
@@ -37,21 +40,14 @@ export const id: F1Copy = {
     cancelled: "Dibatalkan",
     upcoming: "Mendatang",
   },
-  roster: {
-    heading: "Daftar Pembalap",
-    number: "No.",
-    driver: "Pembalap",
-    team: "Tim",
-    empty: "OpenF1 tidak memiliki daftar pembalap untuk sesi ini.",
-    teamUnknown: "Tim tidak tercantum",
-    count: (count) => `${count} pembalap`,
-  },
   workspace: {
-    modulesHeading: "Modul Ruang Kerja",
-    modulesNote:
-      "Modul race control lainnya sedang dikembangkan. Saat ini ruang kerja ini menampilkan detail sesi dan daftar pembalap dari OpenF1.",
     backToExplorer: "Penjelajah Sesi",
     eventUnavailable: "Nama event tidak tersedia.",
+    dataHeading: "Data Sesi",
+    cancelled:
+      "Sesi ini dibatalkan, jadi OpenF1 tidak punya data timing, race control, cuaca, maupun pit stop untuk sesi ini.",
+    upcoming:
+      "Sesi ini belum berlangsung. Data timing, race control, cuaca, dan pit stop akan muncul di sini setelah OpenF1 merilisnya.",
   },
   states: {
     loading: "Memuat…",
@@ -79,4 +75,7 @@ export const id: F1Copy = {
     body: "Alamat ini bukan bagian dari F1 Race Control.",
     action: "Buka Penjelajah Sesi",
   },
+  ...idWorkspace,
+  ...idReplay,
+  ...idTelemetry,
 };

@@ -1,7 +1,8 @@
+import { enReplay } from "./en-replay.ts";
+import { enTelemetry } from "./en-telemetry.ts";
+import { enWorkspace } from "./en-workspace.ts";
+import { plural } from "./plural.ts";
 import type { F1Copy } from "./types.ts";
-
-const plural = (count: number, one: string, many: string) =>
-  `${count} ${count === 1 ? one : many}`;
 
 export const en: F1Copy = {
   locale: "en-GB",
@@ -40,21 +41,14 @@ export const en: F1Copy = {
     cancelled: "Cancelled",
     upcoming: "Upcoming",
   },
-  roster: {
-    heading: "Driver Line-up",
-    number: "No.",
-    driver: "Driver",
-    team: "Team",
-    empty: "OpenF1 has no driver line-up for this session.",
-    teamUnknown: "Team not listed",
-    count: (count) => plural(count, "driver", "drivers"),
-  },
   workspace: {
-    modulesHeading: "Workspace Modules",
-    modulesNote:
-      "More race-control modules are in development. This workspace currently shows the session details and driver line-up from OpenF1.",
     backToExplorer: "Session Explorer",
     eventUnavailable: "Event name unavailable.",
+    dataHeading: "Session Data",
+    cancelled:
+      "This session was cancelled, so OpenF1 has no timing, race-control, weather or pit-stop records for it.",
+    upcoming:
+      "This session hasn't run yet. Timing, race control, weather and pit-stop data appear here once OpenF1 publishes them.",
   },
   states: {
     loading: "Loading…",
@@ -82,4 +76,7 @@ export const en: F1Copy = {
     body: "This address isn't part of F1 Race Control.",
     action: "Open Session Explorer",
   },
+  ...enWorkspace,
+  ...enReplay,
+  ...enTelemetry,
 };

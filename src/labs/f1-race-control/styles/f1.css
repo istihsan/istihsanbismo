@@ -1,8 +1,20 @@
 /* F1 Race Control: a dark data workstation, scoped to .f1rc and loaded only with the lab.
    No html/body/:root rules and no Tailwind layers; the dossier never sees these. */
 @import "./f1-controls.css";
+@import "./f1-menu.css";
 @import "./f1-panels.css";
 @import "./f1-workspace.css";
+@import "./f1-tower.css";
+@import "./f1-feed.css";
+@import "./f1-weather.css";
+@import "./f1-pits.css";
+@import "./f1-telemetry.css";
+@import "./f1-compare.css";
+@import "./f1-replay.css";
+@import "./f1-rail.css";
+@import "./f1-map.css";
+@import "./f1-session.css";
+@import "./f1-motion.css";
 
 /* Text on --f1-surface: text 15.6:1, muted 7.0:1, red 6.5:1, amber 10:1, focus 10:1. */
 .f1rc {
@@ -20,7 +32,12 @@
   --f1-amber: #f2b84b;
   --f1-green: #5cc98f;
   --f1-focus: #8cc8ff;
+  /* Blue-flag marks. Kept off the focus ring so an active-state colour cannot repaint them. */
+  --f1-flag-blue: #8cc8ff;
   --f1-swatch-fallback: #5b626c;
+  /* Pit-stop marks, on the replay rail and the stint chart. */
+  --f1-pit-fill: #101114;
+  --f1-pit-ink: #f4f5f4;
   --f1-radius: 2px;
   --f1-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono",
     monospace;
@@ -50,7 +67,10 @@
 .f1rc-season,
 .f1rc-event__date,
 .f1rc-session__time,
-.f1rc-table__num {
+.f1rc-table__num,
+.f1rc-timeline__clock,
+.f1rc-timeline__time,
+.f1rc-timeline__figure {
   font-variant-numeric: tabular-nums;
 }
 

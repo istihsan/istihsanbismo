@@ -24,8 +24,9 @@ export function zoneCaption(localTimeLabel: string, gmtOffset: string | null): s
   return `${localTimeLabel} (UTC${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)})`;
 }
 
-function circuitDate(iso: string | null, gmtOffset: string | null): Date | null {
-  const time = iso ? Date.parse(iso) : Number.NaN;
+/** `when` is an ISO instant or UTC milliseconds. */
+function circuitDate(when: string | number | null, gmtOffset: string | null): Date | null {
+  const time = typeof when === "number" ? when : when ? Date.parse(when) : Number.NaN;
   if (Number.isNaN(time)) return null;
   return new Date(time + (offsetMinutes(gmtOffset) ?? 0) * MINUTE);
 }
@@ -104,6 +105,38 @@ export function formatTimeRange(
   const to = circuitDate(end, gmtOffset);
   const first = format(locale, options, from);
   return to ? `${first}\u2013${format(locale, options, to)}` : first;
+}
+
+/** "14:58:11" (en-GB) or "14.58.11" (id-ID), from an ISO instant or UTC milliseconds. */
+export function formatClock(
+  locale: string,
+  when: string | number | null,
+  gmtOffset: string | null,
+): string | null {
+  const date = circuitDate(when, gmtOffset);
+  const options: Intl.DateTimeFormatOptions = {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  };
+  return date ? format(locale, options, date) : null;
+}
+
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+/** Measurements in the reader's locale, fixed to `digits` decimals: 20.5 or 20,5. */
+export function formatDecimal(locale: string, value: number, digits: number): string {
+  const id = `${locale}|${digits}`;
+  let formatter = numberFormatters.get(id);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+    numberFormatters.set(id, formatter);
+  }
+  return formatter.format(value);
 }
 
 /** "Yas Island, United Arab Emirates"; a location equal to its country is named once. */

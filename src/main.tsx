@@ -6,6 +6,7 @@ import { BriefingApp } from "./BriefingApp.tsx";
 import { LazyRouteBoundary } from "./LazyRouteBoundary.tsx";
 import { BRIEFING_SEGMENT, F1_SEGMENT } from "./routes.ts";
 import "./index.css";
+import "./scrollFade.ts";
 
 const F1RaceControlApp = lazy(() => import("./labs/f1-race-control/F1RaceControlApp.tsx"));
 

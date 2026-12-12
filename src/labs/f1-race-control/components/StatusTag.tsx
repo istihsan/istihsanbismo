@@ -9,9 +9,7 @@ type StatusTagProps = {
 
 /** The word carries the state; colour only supports it. */
 export function StatusTag({ cancelled, start, labels }: StatusTagProps) {
-  if (cancelled) return <span className="f1rc-tag f1rc-tag--cancelled">{labels.cancelled}</span>;
-  if (isUpcoming(start)) {
-    return <span className="f1rc-tag f1rc-tag--upcoming">{labels.upcoming}</span>;
-  }
+  if (cancelled) return <span className="f1rc-tag f1rc-tag--red">{labels.cancelled}</span>;
+  if (isUpcoming(start)) return <span className="f1rc-tag f1rc-tag--amber">{labels.upcoming}</span>;
   return null;
 }

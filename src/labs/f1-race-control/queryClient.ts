@@ -10,6 +10,11 @@ export function isRetryable(error: unknown): boolean {
   return error.kind === "http" && error.status !== null && error.status >= 500;
 }
 
+/** For heavy windows and other hosts: one repeat of a transient failure. */
+export function retryOnce(failureCount: number, error: unknown): boolean {
+  return isRetryable(error) && failureCount < 1;
+}
+
 /** Module scope, so the cache survives leaving and re-entering the lab. */
 export const f1QueryClient = new QueryClient({
   defaultOptions: {

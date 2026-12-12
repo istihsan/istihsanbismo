@@ -3,22 +3,39 @@ import type { Driver, Meeting, Session } from "./models.ts";
 
 type Raw = Record<string, unknown>;
 
-function isRecord(value: unknown): value is Raw {
+export function isRecord(value: unknown): value is Raw {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function positiveInt(value: unknown): number | null {
+export function positiveInt(value: unknown): number | null {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
 }
 
-function text(value: unknown): string | null {
+/** Zero is a real count here (laps of a car that never started). */
+export function count(value: unknown): number | null {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+export function finite(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/** A recorded duration; zero or less means nothing was recorded. */
+export function seconds(value: unknown): number | null {
+  const number = finite(value);
+  return number !== null && number > 0 ? number : null;
+}
+
+export function text(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed === "" ? null : trimmed;
 }
 
-function instant(value: unknown): string | null {
-  const iso = text(value);
+/** OpenF1 sends microseconds; milliseconds are the precision every engine parses. */
+export function instant(value: unknown): string | null {
+  const raw = text(value);
+  const iso = raw === null ? null : raw.replace(/(\.\d{3})\d+/, "$1");
   return iso !== null && !Number.isNaN(Date.parse(iso)) ? iso : null;
 }
 
@@ -34,6 +51,14 @@ function byStart(a: { start: string | null }, b: { start: string | null }): numb
 export function normalizeTeamColour(value: unknown): string | null {
   const match = typeof value === "string" ? /^#?([0-9a-f]{6})$/i.exec(value.trim()) : null;
   return match ? `#${match[1].toUpperCase()}` : null;
+}
+
+const CIRCUIT_INFO_URL = /^https:\/\/api\.multiviewer\.app\/api\/v1\/circuits\/\d+\/\d{4}$/;
+
+/** Only MultiViewer's circuit endpoint; any other host or path is dropped. */
+function circuitInfoUrl(value: unknown): string | null {
+  const url = text(value);
+  return url !== null && CIRCUIT_INFO_URL.test(url) ? url : null;
 }
 
 function toMeeting(raw: unknown): Meeting | null {
@@ -55,6 +80,7 @@ function toMeeting(raw: unknown): Meeting | null {
     gmtOffset: text(raw.gmt_offset),
     year,
     cancelled: raw.is_cancelled === true,
+    circuitInfoUrl: circuitInfoUrl(raw.circuit_info_url),
   };
 }
 
@@ -98,7 +124,7 @@ function toDriver(raw: unknown): Driver | null {
 }
 
 /** Records that all fail to parse mean the response shape changed, not that the list is empty. */
-function compact<T>(raw: unknown[], parse: (record: unknown) => T | null): T[] {
+export function compact<T>(raw: unknown[], parse: (record: unknown) => T | null): T[] {
   const records = raw.map(parse).filter((record): record is T => record !== null);
   if (raw.length > 0 && records.length === 0) throw new OpenF1Error("invalid-response");
   return records;

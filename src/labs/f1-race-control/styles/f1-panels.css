@@ -15,6 +15,11 @@
   border-bottom: 1px solid var(--f1-line);
 }
 
+/* Contents keeps the explorer heading a direct flex item. The session page opts into a row. */
+.f1rc-panel__id {
+  display: contents;
+}
+
 .f1rc-panel__title {
   font-size: 0.75rem;
   font-weight: 650;

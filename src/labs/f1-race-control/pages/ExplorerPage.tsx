@@ -1,11 +1,11 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { pageCopy } from "../../../content/index.ts";
 import { useMeetings, useSessions } from "../api/queries.ts";
 import { EventList } from "../components/EventList.tsx";
 import { OpenSessionBar } from "../components/OpenSessionBar.tsx";
 import { Panel } from "../components/Panel.tsx";
-import { QueryBoundary, Skeleton } from "../components/QueryBoundary.tsx";
+import { QueryBoundary, Settle, Skeleton } from "../components/QueryBoundary.tsx";
 import { SeasonPicker } from "../components/SeasonPicker.tsx";
 import { SessionList } from "../components/SessionList.tsx";
 import { useF1Locale } from "../i18n/index.ts";
@@ -40,6 +40,13 @@ export function ExplorerPage() {
   const session = sessions.data?.find((item) => item.key === selection.session) ?? null;
   const sessionsPanel = useRef<HTMLElement>(null);
   const previousSeason = selection.season > FIRST_SEASON ? selection.season - 1 : null;
+  const [seasonsReady, setSeasonsReady] = useState(false);
+  useEffect(() => {
+    if (!meetings.isFetched || seasonsReady) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setSeasonsReady(true), reduce ? 0 : 700);
+    return () => window.clearTimeout(timer);
+  }, [meetings.isFetched, seasonsReady]);
 
   useDocumentTitle(`${copy.product} — ${pageCopy[language].name}`);
 
@@ -58,11 +65,11 @@ export function ExplorerPage() {
 
   function sessionsBody() {
     if (!meeting) {
-      if (selection.meeting !== null && meetings.isPending) return <Skeleton rows={4} />;
+      if (selection.meeting !== null && meetings.isPending) return <Skeleton rows={6} shape="sessions" />;
       return <p className="f1rc-empty">{explorer.sessionPrompt}</p>;
     }
     return (
-      <QueryBoundary query={sessions} copy={copy} rows={5}>
+      <QueryBoundary query={sessions} copy={copy} rows={6} shape="sessions">
         {(list) =>
           list.length === 0 ? (
             <p className="f1rc-empty">{explorer.emptySessions}</p>
@@ -83,7 +90,7 @@ export function ExplorerPage() {
   }
 
   return (
-    <div className="f1rc-page">
+    <div className="f1rc-page f1rc-enter">
       <header className="f1rc-head">
         <h1 tabIndex={-1} className="f1rc-title">
           {explorer.title}
@@ -93,11 +100,25 @@ export function ExplorerPage() {
 
       <div className="f1rc-explorer">
         <Panel id="f1rc-season" heading={explorer.seasonHeading} className="f1rc-explorer__seasons">
-          <SeasonPicker
-            seasons={seasonRange()}
-            selected={selection.season}
-            onSelect={chooseSeason}
-          />
+          <div className="f1rc-season-swap">
+            <ul
+              className={seasonsReady ? "f1rc-seasons f1rc-seasons--out" : "f1rc-seasons"}
+              aria-hidden="true"
+            >
+              {seasonRange().map((season) => (
+                <li key={season}>
+                  <span className="f1rc-bone f1rc-bone--season" />
+                </li>
+              ))}
+            </ul>
+            {seasonsReady ? (
+              <SeasonPicker
+                seasons={seasonRange()}
+                selected={selection.season}
+                onSelect={chooseSeason}
+              />
+            ) : null}
+          </div>
         </Panel>
 
         <Panel
@@ -106,7 +127,8 @@ export function ExplorerPage() {
           status={queryStatus(meetings, copy, (list) => explorer.events(list.length))}
           statusError={meetings.isError}
         >
-          <QueryBoundary query={meetings} copy={copy} rows={8}>
+          <Settle phase={meetings.isSuccess ? "ready" : meetings.isError ? "error" : "wait"}>
+          <QueryBoundary query={meetings} copy={copy} rows={8} shape="events">
             {(list) =>
               list.length === 0 ? (
                 <div className="f1rc-empty">
@@ -131,6 +153,7 @@ export function ExplorerPage() {
               )
             }
           </QueryBoundary>
+          </Settle>
         </Panel>
 
         <Panel
@@ -146,7 +169,21 @@ export function ExplorerPage() {
             <OpenSessionBar language={language} copy={copy} meeting={meeting} session={session} />
           }
         >
-          {sessionsBody()}
+          <Settle
+            phase={
+              !meeting
+                ? selection.meeting !== null && meetings.isPending
+                  ? "wait"
+                  : "prompt"
+                : sessions.isSuccess
+                  ? "ready"
+                  : sessions.isError
+                    ? "error"
+                    : "wait"
+            }
+          >
+            {sessionsBody()}
+          </Settle>
         </Panel>
       </div>
     </div>

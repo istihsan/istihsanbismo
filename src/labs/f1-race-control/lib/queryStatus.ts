@@ -1,5 +1,5 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { OpenF1Error } from "../api/client.ts";
 import type { F1Copy } from "../i18n/index.ts";
 
@@ -26,25 +26,38 @@ export type RetryState = {
   failed: boolean;
   error: unknown;
   retrying: boolean;
-  retry: () => void;
+  /** `origin` is the panel the Retry button sits in; its heading takes focus after a success. */
+  retry: (origin?: HTMLElement | null) => void;
 };
+
+type Attempt = { error: unknown; failedAt: number; origin: HTMLElement | null };
 
 /**
  * Refetching a query that has no data resets it to pending and drops its error,
  * which would swap the focused Retry button for a skeleton. Remembering the
  * failure being retried keeps the message and the button until the attempt settles.
+ * On success the button disappears, so focus moves to the panel heading instead of the page.
  */
 export function useRetry<T>(query: UseQueryResult<T>): RetryState {
-  const [attempt, setAttempt] = useState<{ error: unknown; failedAt: number } | null>(null);
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
   const retrying =
     attempt !== null &&
     query.isPending &&
     query.isFetching &&
     query.errorUpdatedAt === attempt.failedAt;
 
-  function retry() {
+  useEffect(() => {
+    if (!query.isSuccess || attempt === null) return;
+    const active = document.activeElement;
+    if (attempt.origin?.isConnected && (active === null || active === document.body)) {
+      attempt.origin.querySelector<HTMLElement>("h2")?.focus();
+    }
+    setAttempt(null);
+  }, [query.isSuccess, attempt]);
+
+  function retry(origin: HTMLElement | null = null) {
     if (retrying) return;
-    if (query.isError) setAttempt({ error: query.error, failedAt: query.errorUpdatedAt });
+    if (query.isError) setAttempt({ error: query.error, failedAt: query.errorUpdatedAt, origin });
     void query.refetch();
   }
 
